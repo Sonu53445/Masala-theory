@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-ultra), Georgia, serif;
+  --font-sans: var(--font-outfit), system-ui, -apple-system, sans-serif;
+  --color-cream: #F6EFE4;
+  --color-cream-soft: #FAF5ED;
+  --color-cream-deep: #EADCCE;
+  --color-terracotta: #B4532A;
+  --color-terracotta-dark: #933F1D;
+  --color-espresso: #2B1710;
+  --color-espresso-soft: #593A2E;
+}
+
+html {
+  background-color: #F6EFE4;
+  color: #2B1710;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-outfit), system-ui, sans-serif;
+  background-color: #F6EFE4;
+  color: #2B1710;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-ultra), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Focus visibility for keyboard navigation */
+:focus-visible {
+  outline: 2px solid #B4532A;
+  outline-offset: 3px;
+}
+
+.plate-frame {
+  background: radial-gradient(circle at 50% 45%, #d9822b 32%, #ffffff 35% 63%, #eadfce 100%);
+  box-shadow:
+    0 22px 46px rgba(43, 23, 16, 0.14),
+    0 4px 12px rgba(43, 23, 16, 0.08);
+}
+
+.soft-card {
+  box-shadow:
+    0 18px 42px rgba(43, 23, 16, 0.08),
+    0 2px 8px rgba(43, 23, 16, 0.04);
+}
+
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  animation: marquee-left 38s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marquee-right 42s linear infinite;
+}
+
+.marquee-row:hover .animate-marquee-left,
+.marquee-row:hover .animate-marquee-right,
+.marquee-row:focus-within .animate-marquee-left,
+.marquee-row:focus-within .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left,
+  .animate-marquee-right {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
