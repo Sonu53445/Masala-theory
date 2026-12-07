@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site";
 
@@ -16,9 +16,34 @@ const NAV_LINKS = [
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const lastScrollYRef = useRef(0);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    lastScrollYRef.current = Math.max(0, window.scrollY);
+
+    const onScroll = () => {
+      const currentY = Math.max(0, window.scrollY);
+      setScrolled(currentY > 24);
+
+      if (currentY <= 48) {
+        setHidden(false);
+        lastScrollYRef.current = currentY;
+        return;
+      }
+
+      const delta = currentY - lastScrollYRef.current;
+      if (Math.abs(delta) < 8) return;
+
+      if (delta > 0 && currentY > 88) {
+        setHidden(true);
+      } else if (delta < 0) {
+        setHidden(false);
+      }
+
+      lastScrollYRef.current = currentY;
+    };
+
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -33,9 +58,16 @@ export default function Header() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [menuOpen]);
 
+  const isHeaderHidden = hidden && !menuOpen;
+
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+      onFocusCapture={() => setHidden(false)}
+      className={`fixed inset-x-0 top-0 z-50 will-change-transform transition-all duration-300 ease-out ${
+        isHeaderHidden
+          ? "-translate-y-full opacity-0 pointer-events-none"
+          : "translate-y-0 opacity-100"
+      } ${
         scrolled
           ? "bg-cream/92 shadow-sm backdrop-blur-md border-b border-espresso/10"
           : "bg-cream/75 backdrop-blur-sm"

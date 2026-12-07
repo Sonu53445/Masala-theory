@@ -12,6 +12,7 @@ import OffersSignup from "@/components/OffersSignup";
 import ContactFooter from "@/components/ContactFooter";
 import CartDrawer from "@/components/CartDrawer";
 import MobileBottomBar from "@/components/MobileBottomBar";
+import MasalaChatWidget from "@/components/MasalaChatWidget";
 
 export default function HomePage() {
   return (
@@ -40,6 +41,7 @@ export default function HomePage() {
 
       <ContactFooter />
       <CartDrawer />
+      <MasalaChatWidget />
       <MobileBottomBar />
     </div>
   );

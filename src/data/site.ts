@@ -20,16 +20,16 @@ export const SITE_CONFIG = {
   subtitle: "Modern Indian Restaurant",
   description:
     "Whole spices, ground fresh every morning and cooked slowly, the way good Indian food should be.",
-  // Replace placeholders below with your verified business details
-  cityAndAddress: "[Your city and street address]",
+  // Replace demo address & contact details below with your verified business details
+  cityAndAddress: "Block B, Inner Circle, Connaught Place, New Delhi 110001",
   phoneDisplay: "[Your phone number]",
   whatsappNumber: "", // Digits only with country code, e.g. "9198XXXXXXXX"
   email: "[Your contact email]",
   hours: "Open 12 pm – 11 pm",
   fssaiNumber: "[Your 14-digit FSSAI licence number]",
   foodType: "Veg & Non-Veg",
-  googleMapEmbedUrl: "", // Paste your Google Maps Embed iframe URL here when ready
-  googleMapQuery: "", // Or paste an address/place query when ready
+  googleMapEmbedUrl: "", // Optional custom Google Maps Embed iframe URL
+  googleMapQuery: "Connaught Place, New Delhi, India", // Editable address/place query for Google Map area
   socialLinks: {
     instagram: "",
     facebook: "",
